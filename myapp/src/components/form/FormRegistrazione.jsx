@@ -1,4 +1,5 @@
 import { useState } from "react";
+import './FormRegistrazione.css';
 
 function FormRegistrazione() {
     const [form, setForm] = useState({
@@ -50,34 +51,43 @@ function FormRegistrazione() {
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="registration-form">
 
-            <input
-                type="text"
-                name="nome"
-                placeholder="Nome"
-                value={form.nome}
-                onChange={handleChange}
-            />
-            {errori.nome && <p>{errori.nome}</p>}
+            <div>
+                <label htmlFor="nome">Nome</label>
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    value={form.nome}
+                    onChange={handleChange}
+                />
+                {errori.nome && <p className="error">{errori.nome}</p>}
+            </div>
 
-            <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                value={form.email}
-                onChange={handleChange}
-            />
-            {errori.email && <p>{errori.email}</p>}
+            <div>
+                <label htmlFor="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                />
+                {errori.email && <p className="error">{errori.email}</p>}
+            </div>
 
-            <input
-                type="password"
-                name="password"
-                placeholder="Password"
-                value={form.password}
-                onChange={handleChange}
-            />
-            {errori.password && <p>{errori.password}</p>}
+            <div>
+                <label htmlFor="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    value={form.password}
+                    onChange={handleChange}
+                />
+                {errori.password && <p className="error">{errori.password}</p>}
+            </div>
 
             <button type="submit">Invia</button>
         </form>
